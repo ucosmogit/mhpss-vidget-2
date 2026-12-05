@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant high-contrast (&:where(.high-contrast, .high-contrast *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-gold: var(--gold);
+  --color-teal: var(--teal);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --color-navy: var(--navy);
+  --color-bg-main: var(--bg-main);
+  --color-surface: var(--surface);
+  --color-text-main: var(--text-main);
+  --color-text-sec: var(--text-sec);
+}
+
+@layer base {
+  :root {
+    /* Calm Surface System (Light & Care warm sand/cream + deep petrol inks) */
+    --bg-main: #F2EADB;
+    --surface: #FAF6EE;
+    --surface-elevated: #FFFFFF;
+    --border-subtle: rgba(11, 36, 34, 0.14);
+    --surface-grid-line: rgba(11, 36, 34, 0.055);
+
+    --text-main: #0B2422;
+    --text-sec: #2E4A45;
+
+    /* Cinematic Palette — Verified 8 Semantic Groups (used strictly on badges, N/5 bars, arrows & alerts) */
+    --donors-900: #0B3A4D;
+    --donors-700: #0E4D63;
+    --donors-500: #1C6E86;
+
+    --providers-900: #0B2422;
+    --providers-700: #123C3A;
+    --providers-500: #1C5A52;
+    --providers-400: #2C6E64;
+
+    --operational-900: #902602;
+    --operational-700: #B5481A;
+    --operational-500: #D35F1E;
+    --operational-400: #FB9826;
+
+    --collision-900: #8A2018;
+    --collision-700: #B8463C;
+    --collision-500: #C0391A;
+    --collision-400: #E50914;
+
+    --title-gold-700: #8B7332;
+    --title-gold-500: #C9B36A;
+    --title-gold-400: #D8C57E;
+    --title-gold-300: #E8DCA8;
+
+    --world-gold-700: #C8901A;
+    --world-gold-500: #F5A300;
+    --world-gold-400: #FAB007;
+    --world-gold-300: #FFCB4D;
+
+    --care-700: #C9B591;
+    --care-500: #D9C9A8;
+    --care-300: #E9DEC9;
+    --care-100: #F2EADB;
+
+    --analytical-900: #1C4A42;
+    --analytical-700: #2E6B5C;
+    --analytical-500: #5C8C72;
+    --analytical-300: #A7C4A0;
+
+    --gold: #8B7332;
+    --teal: #1C5A52;
+    --red: #B8463C;
+    --green: #2E6B5C;
+    --navy: #0B3A4D;
+    --neutral-arrow: #5E6B73;
+
+    --card-border-width: 1px;
+  }
+
+  .dark {
+    --bg-main: #07161B;
+    --surface: #0B2026;
+    --surface-elevated: #0E2A32;
+    --border-subtle: rgba(167, 196, 160, 0.16);
+    --surface-grid-line: rgba(233, 222, 201, 0.055);
+
+    --text-main: #E9DEC9;
+    --text-sec: #A7C4A0;
+
+    --gold: #D8C57E;
+    --teal: #2C6E64;
+    --red: #E50914;
+    --green: #5C8C72;
+    --navy: #1C6E86;
+    --neutral-arrow: #8B9AA5;
+  }
+
+  .high-contrast {
+    --bg-main: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-elevated: #FFFFFF;
+    --border-subtle: #0B2422;
+    --surface-grid-line: rgba(11, 36, 34, 0.10);
+    --text-main: #051110;
+    --text-sec: #0B2422;
+    --gold: #6E540C;
+    --teal: #0E4D45;
+    --red: #A30710;
+    --green: #1C4A42;
+    --navy: #072B3A;
+    --neutral-arrow: #2E3A40;
+    --card-border-width: 2px;
+  }
+
+  .dark.high-contrast {
+    --bg-main: #030A0D;
+    --surface: #07151A;
+    --surface-elevated: #0A1D24;
+    --border-subtle: #E8DCA8;
+    --surface-grid-line: rgba(232, 220, 168, 0.11);
+    --text-main: #FFFFFF;
+    --text-sec: #E8DCA8;
+    --gold: #FFCB4D;
+    --teal: #4CC9B8;
+    --red: #FF5C63;
+    --green: #A7C4A0;
+    --navy: #58B7D4;
+    --neutral-arrow: #D9C9A8;
+    --card-border-width: 2px;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Tabular numeral enforcement */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section Label (Gold-A embossed brass) */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Surface-Only 48px (~2-finger) Architectural Grid — NEVER applied inside cards */
+.surface-grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--surface-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: top center;
+}
+
+.hero-surface-grid {
+  background-image:
+    linear-gradient(to right, rgba(233, 222, 201, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 222, 201, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: top center;
+}
+
+/* Hero Atmospheric Canvas anchored in Providers Teal + Donors Royal Blue */
+.hero-container {
+  background: linear-gradient(135deg, #071921 0%, #0B2422 52%, #0B3A4D 100%);
+  position: relative;
+  overflow: hidden;
+  color: #F2EADB;
+}
+
+.hero-glow-backlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 55% at 18% 58%, rgba(28, 90, 82, 0.34) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 50% at 84% 38%, rgba(28, 110, 134, 0.28) 0%, transparent 54%),
+    radial-gradient(ellipse 45% 38% at 50% 108%, rgba(245, 163, 0, 0.12) 0%, transparent 62%);
+}
+
+.hero-top-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1C6E86 0%, #2C6E64 45%, #FAB007 80%, #E8DCA8 100%);
+}
+
+/* Subtle Glowing Pulse for To-Be TechBridge Toggle Button */
+@keyframes techbridge-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(250, 176, 7, 0.45), 0 0 10px rgba(250, 176, 7, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(250, 176, 7, 0.85), 0 0 20px rgba(250, 176, 7, 0.55), 0 0 28px rgba(44, 110, 100, 0.35);
+    transform: scale(1.015);
+  }
+}
+
+.techbridge-pulse-btn {
+  animation: techbridge-glow-pulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .techbridge-pulse-btn {
+    animation: none;
+    box-shadow: 0 0 0 1.5px rgba(250, 176, 7, 0.7);
+  }
+}
+
+.mask-edges {
+  mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Official Google Sign-In Material Button Styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: "DM Sans", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  height: 40px;
+  letter-spacing: 0.2px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 14px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+  background-color: #f8f9fa;
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  min-width: 18px;
+}
+
+/* Print-to-PDF A4 Audit Dossier Styling */
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-audit-dossier {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #d1d5db;
+    padding: 5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-table th {
+    background-color: #f3f4f6 !important;
+    font-weight: 700;
+  }
+}
